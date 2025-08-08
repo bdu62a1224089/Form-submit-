@@ -1,124 +1,130 @@
+
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Work Form</title>
-<style>
+  <meta charset="UTF-8">
+  <title>Work Form</title>
+  <style>
     body {
-        font-family: Arial, sans-serif;
-        background-color: #e3f2fd;
-        margin: 0;
-        padding: 0;
+      background-color: #f2f2f2;
+      font-family: 'Segoe UI', sans-serif;
     }
+
     .form-container {
-        background-color: #ffffff;
-        width: 500px;
-        margin: 30px auto;
-        padding: 25px;
-        border-radius: 10px;
-        box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+      background-color: #ffffff;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      color: #333;
     }
-    h2 {
-        text-align: center;
-        color: #1565c0;
+
+    .form-container h2 {
+      text-align: center;
+      color: #4CAF50;
+      margin-bottom: 20px;
     }
+
     label {
-        display: block;
-        margin-top: 10px;
-        font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
     }
-    input, select, textarea {
-        width: 100%;
-        padding: 8px;
-        margin-top: 5px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      border-radius: 5px;
+      font-size: 14px;
     }
-    .checkbox-group {
-        margin-top: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+
+    input[type="file"] {
+      margin-top: 10px;
     }
-    .checkbox-group label {
-        font-weight: normal;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        margin: 0;
+
+    .experience-details {
+      display: none;
     }
-    button {
-        width: 100%;
-        padding: 10px;
-        margin-top: 15px;
-        background-color: #1565c0;
-        color: white;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 16px;
+
+    .form-container button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
     }
-    button:hover {
-        background-color: #0d47a1;
+
+    .form-container button:hover {
+      background-color: #45a049;
     }
-</style>
+  </style>
+  <script>
+    function toggleExperienceDetails(value) {
+      const details = document.getElementById('experience-details');
+      details.style.display = value === 'Yes' ? 'block' : 'none';
+    }
+  </script>
 </head>
 <body>
 
 <div class="form-container">
-    <h2>Work Form</h2>
-    <form action="https://getform.io/f/ayveppdb" method="POST" enctype="multipart/form-data">
-        
-        <label>Name</label>
-        <input type="text" name="name" required>
+  <h2>Work Application Form</h2>
+  <form action="https://formsubmit.co/sozharasu@gmail.com" method="POST" enctype="multipart/form-data">
 
-        <label>FatherName</label>
-        <input type="text" name="fathername" required>
+    <label for="name">Full Name:</label>
+    <input type="text" name="Name" required>
 
-        <label>DateOfBirth</label>
-        <input type="date" name="dob" required>
+    <label for="father-name">Father's Name:</label>
+    <input type="text" name="Father Name" required>
 
-        <label>MobileNumber</label>
-        <input type="tel" name="mobile" pattern="[0-9]{10}" required>
+    <label for="dob">Date of Birth:</label>
+    <input type="date" name="Date of Birth" required>
 
-        <label>EmailID</label>
-        <input type="email" name="email" required>
+    <label>Gender:</label>
+    <select name="Gender" required>
+      <option value="" disabled selected>Select</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
 
-        <label>Address</label>
-        <textarea name="address" required></textarea>
+    <label>Married Status:</label>
+    <select name="Married Status" required>
+      <option value="" disabled selected>Select</option>
+      <option>Married</option>
+      <option>Unmarried</option>
+    </select>
 
-        <label>Qualification</label>
-        <input type="text" name="qualification" required>
+    <label for="mobile">Mobile Number:</label>
+    <input type="tel" name="Mobile Number" required pattern="[0-9]{10}" placeholder="10-digit number">
 
-        <label>PassOutYear</label>
-        <input type="number" name="passout" min="1900" max="2099" required>
+    <label for="email">Email ID:</label>
+    <input type="email" name="Email ID" required>
 
-        <label>Experience</label>
-        <select name="experience" id="experience" onchange="toggleExperienceDetails()">
-            <option value="no">No</option>
-            <option value="yes">Yes</option>
-        </select>
+    <label for="address">Address:</label>
+    <textarea name="Address" rows="3" required></textarea>
 
-        <div id="experience-details" style="display:none;">
-            <label>YearsOfExperience</label>
-            <input type="number" name="experience_years" min="0">
-            <label>WorkDetails</label>
-            <textarea name="work_details"></textarea>
-        </div>
+    <label for="qualification">Qualification:</label>
+    <input type="text" name="Qualification" required>
 
-        <label>Gender</label>
-        <select name="gender" required>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="other">Other</option>
-        </select>
+    <label>Year of Pass Out:</label>
+    <input type="number" name="Pass Out Year" placeholder="e.g. 2023" min="1950" max="2099" required>
 
-        <label>MaritalStatus</label>
-        <select name="marital_status" required>
-            <option value="married">Married</option>
-            <option value="unmarried">Unmarried</option>
-        </select>
-
-        <label>WorkRole</label>
+label>WorkRole</label>
         <div class="checkbox-group">
             <label><input type="checkbox" name="workrole" value="ProductChecking">ProductChecking</label>
             <label><input type="checkbox" name="workrole" value="QualityChecking">QualityChecking</label>
@@ -128,20 +134,29 @@
             <label><input type="checkbox" name="workrole" value="Sales">Sales</label>
         </div>
 
-        <label>UploadResume</label>
-        <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+    <label>Experience:</label>
+    <select name="Experience" onchange="toggleExperienceDetails(this.value)" required>
+      <option value="" disabled selected>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
 
-        <button type="submit">Submit</button>
-    </form>
+    <div class="experience-details" id="experience-details">
+      <label>Years of Experience:</label>
+      <input type="number" name="Years of Experience" min="0" max="50">
+
+      <label>Work Details:</label>
+      <textarea name="Work Details" rows="3"></textarea>
+    </div>
+
+    <label for="resume">Upload Resume:</label>
+    <input type="file" name="Resume" accept=".pdf,.doc,.docx" required>
+
+    <button type="submit">Submit</button>
+  </form>
 </div>
-
-<script>
-    function toggleExperienceDetails() {
-        let expSelect = document.getElementById("experience");
-        let details = document.getElementById("experience-details");
-        details.style.display = expSelect.value === "yes" ? "block" : "none";
-    }
-</script>
 
 </body>
 </html>
+
+    
